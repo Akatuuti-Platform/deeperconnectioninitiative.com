@@ -11,29 +11,48 @@ export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const TWITTER_HANDLE = '@dci_wellness';
 // Date of the last meaningful content update. Bump when pages change
 // substantially so the sitemap's <lastmod> stays honest for crawlers.
-export const SITE_LASTMOD = '2026-07-14';
+export const SITE_LASTMOD = '2026-12-07';
 
 export type PageMeta = { title: string; description: string };
 
 const SUFFIX = ` | ${SITE_NAME}`;
 
 export const DEFAULT_META: PageMeta = {
-	title: `${SITE_NAME} | Mental Health Tools for Self-Led Healing`,
+	title: `${SITE_NAME} | Notice early. Connect weekly.`,
 	description:
-		'A mental health initiative helping individuals and communities build emotional strength through tactile toolkits, guided reflection, storytelling, and community connection.'
+		'Mental health infrastructure built in Africa: the DCI toolkit, #WellnessWednesday clinics every week in Kampala, trained Community Champions and an Early Warning System that helps people notice early.'
 };
 
 export const PAGE_META: Record<string, PageMeta> = {
 	'/': DEFAULT_META,
-	'/champions': {
-		title: `Become a Community Champion${SUFFIX}`,
+	'/toolkit': {
+		title: `The DCI Toolkit${SUFFIX}`,
 		description:
-			'Train through the DCI Training of Trainers to run Conversation Clinics, hold space, and monitor community wellbeing. Become the infrastructure in your community.'
+			'The Mood Tracker, Card Game and Reflection Journal: tools you hold in your hands to notice how you feel. Buy one for yourself, gift one, or sponsor one for someone DCI supports.'
 	},
-	'/partners': {
+	'/wellness-wednesday': {
+		title: `#WellnessWednesday${SUFFIX}`,
+		description:
+			'Every Wednesday, 5:30 to 8:00 PM in Kampala. Play & Connect most weeks, Learn & Connect on the last Wednesday. See the 2027 calendar and book a seat.'
+	},
+	'/champions': {
+		title: `Community Champions${SUFFIX}`,
+		description:
+			'One Champion supports up to 100 people. Become a DCI Angel, Community Champion, Mental Health Advocate, Venue Champion or Professional Champion, or sponsor a scholarship.'
+	},
+	'/organisations': {
 		title: `For Organisations${SUFFIX}`,
 		description:
-			'Give your school, company, or NGO a system for wellbeing: Community Champions, toolkits, and an Early Warning System that moves support before a crisis.'
+			'Mental health infrastructure for HR teams, insurers, banks, NGOs, schools and government: consultancy, custom dashboards on the Early Warning System, Champion training and anchor partnerships.'
+	},
+	'/connection-house': {
+		title: `Connection House${SUFFIX}`,
+		description: 'Fifty founding memberships, by invitation. A home in Kampala and a table at every Wednesday. Opening January 2027.'
+	},
+	'/our-story': {
+		title: `Our Story${SUFFIX}`,
+		description:
+			'Why DCI exists, Connection Miles (1 Mile = 1 life meaningfully impacted) and the Mental Health Endowment Fund.'
 	},
 	'/performance': {
 		title: `Performance Blueprint™${SUFFIX}`,
@@ -45,45 +64,10 @@ export const PAGE_META: Record<string, PageMeta> = {
 		description:
 			'A free 10-minute reflection tool. Twenty statements across five facets: how you think, recover, decide, communicate, and lead under pressure, with a personal Blueprint snapshot at the end.'
 	},
-	'/platform': {
-		title: `Early Warning System: Coming Soon${SUFFIX}`,
-		description:
-			'Log in, check your Connection Miles, and follow your community’s Early Warning System. Coming soon.'
-	},
-	'/toolkit': {
-		title: `The DCI Toolkit${SUFFIX}`,
-		description:
-			'Physical tools for reflection, conversation, and emotional awareness: the Card Game, Reflection Journal, Mood Tracker, and full toolkit.'
-	},
-	'/connection-miles': {
-		title: `Connection Miles${SUFFIX}`,
-		description:
-			'Track how sponsored toolkits, Conversation Clinics, and mood check-ins build measurable Connection Miles. One mile equals one life meaningfully impacted.'
-	},
-	'/clinics': {
-		title: `Conversation Clinics${SUFFIX}`,
-		description:
-			'A monthly Conversation Clinic in Kampala, the last Wednesday of every month. A trained Champion, the DCI card game, and a small group. Book your seat for 20,000 UGX.'
-	},
-	'/events': {
-		title: `Events & Clinics${SUFFIX}`,
-		description:
-			'Conversation clinics, facilitator orientations, and toolkit demos. Places to practice connection in real life, and host a DCI session of your own.'
-	},
-	'/trainings': {
-		title: `Training of Trainers${SUFFIX}`,
-		description:
-			'DCI certifications equip community champions, institutions, and trainers to facilitate grounded mental health conversations with clear referral boundaries.'
-	},
-	'/volunteering': {
-		title: `Volunteer with DCI${SUFFIX}`,
-		description:
-			'Help create warm, grounded, practical spaces where people can talk, reflect, and find the next right support. Join DCI as a volunteer.'
-	},
 	'/contact': {
 		title: `Contact${SUFFIX}`,
 		description:
-			'Reach out about toolkits, clinics, trainings, partnerships, or responsible mental health referrals. We follow up with care.'
+			'Reach out about toolkits, clinics, Champion training, organisations or referrals. We reply within two working days.'
 	},
 	'/signin': {
 		title: `Sign In${SUFFIX}`,

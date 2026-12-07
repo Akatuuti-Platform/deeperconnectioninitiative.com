@@ -8,6 +8,7 @@
 
 	const donationPresets = [20_000, 69_000, 200_000];
 	let donationAmount = $state('');
+	let leaderboard = $state(false);
 
 	const formatUgx = (n: number) => `${n.toLocaleString('en-US')} UGX`;
 </script>
@@ -41,7 +42,10 @@
 				{/if}
 
 				{#if data.product.amount !== null}
-					<p class="text-2xl font-bold text-dci-teal-deep">{formatUgx(data.product.amount)}</p>
+					<p class="text-2xl font-bold text-dci-teal-deep">
+						{formatUgx(data.product.amount)}
+						{#if data.product.usd}<span class="text-base font-semibold text-slate-600"> (about USD {data.product.usd})</span>{/if}
+					</p>
 				{/if}
 			</div>
 
@@ -110,6 +114,42 @@
 							<p class="text-sm text-dci-burgundy">{form.errors.amount}</p>
 						{/if}
 					</div>
+				{/if}
+
+ 				{#if data.gift}
+					<div class="space-y-2">
+						<label for="giftTo" class="text-sm font-semibold text-slate-950">Who is it for?</label>
+						<input
+							id="giftTo"
+							name="giftTo"
+							type="text"
+							required
+							maxlength="80"
+							placeholder="Their name"
+							class="h-12 w-full rounded-2xl border border-dci-teal/15 bg-dci-paper px-4 text-base text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-dci-teal/50 focus:bg-white focus:ring-4 focus:ring-dci-teal/10"
+						/>
+						<p class="text-sm text-slate-600">We will be in touch by email to arrange delivery to them.</p>
+					</div>
+				{/if}
+
+				{#if data.product.sponsorship}
+					<fieldset class="space-y-2 rounded-2xl border border-dci-teal/15 bg-dci-paper px-4 py-3">
+						<legend class="sr-only">Endowment Fund leaderboard</legend>
+						<label class="flex items-start gap-3 text-sm text-slate-800">
+							<input type="checkbox" name="leaderboard" value="yes" bind:checked={leaderboard} class="mt-1 size-4 accent-[var(--dci-teal)]" />
+							Add my name to the Endowment Fund leaderboard
+						</label>
+						{#if leaderboard}
+							<input
+								name="leaderboardName"
+								type="text"
+								maxlength="80"
+								placeholder="Name to show"
+								aria-label="Name to show on the leaderboard"
+								class="h-11 w-full rounded-xl border border-dci-teal/15 bg-white px-3 text-base text-slate-950 outline-none focus:border-dci-teal/50"
+							/>
+						{/if}
+					</fieldset>
 				{/if}
 
 				<div class="space-y-2">

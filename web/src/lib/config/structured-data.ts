@@ -100,8 +100,7 @@ function pageNode(pathname: string) {
 	// Route-specific @type sharpens what the page *is* for search + AI.
 	const typeByPath: Record<string, string> = {
 		'/contact': 'ContactPage',
-		'/events': 'CollectionPage',
-		'/trainings': 'CollectionPage',
+		'/wellness-wednesday': 'CollectionPage',
 		'/toolkit': 'CollectionPage'
 	};
 
@@ -227,7 +226,7 @@ export function coursesStructuredData(tiers: CourseInput[]): string {
 				? `${t.subtitle}. Best for ${t.bestFor}.`
 				: t.subtitle,
 			provider: { '@id': ORG_ID },
-			url: `${SITE_URL}/trainings`,
+			url: `${SITE_URL}/champions#levels`,
 			hasCourseInstance: instance
 		};
 
@@ -237,7 +236,7 @@ export function coursesStructuredData(tiers: CourseInput[]): string {
 				price: price.amount,
 				priceCurrency: price.currency,
 				category: 'Paid',
-				url: `${SITE_URL}/trainings`,
+				url: `${SITE_URL}/champions#levels`,
 				availability: 'https://schema.org/InStock'
 			};
 		}

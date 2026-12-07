@@ -60,7 +60,14 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 					`Amount: ${tx.amount.toLocaleString('en-US')} ${tx.currency}`,
 					`Buyer email: ${tx.customerEmail || 'unknown'}`,
 					`Reference: ${tx.txRef}`,
-					`Flutterwave transaction id: ${txId}`
+					`Flutterwave transaction id: ${txId}`,
+					...(tx.meta.clinic_date ? [`Clinic date: ${tx.meta.clinic_date}`] : []),
+					...(tx.meta.gift_to ? [`Gift for: ${tx.meta.gift_to}`] : []),
+					...(product?.sponsorship
+						? [
+								`Leaderboard: ${tx.meta.leaderboard === 'yes' ? `yes, as "${tx.meta.leaderboard_name || 'name not given'}"` : 'no'}`
+							]
+						: [])
 				].join('\n')
 			})
 		});
@@ -69,6 +76,40 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 		}
 	} catch (err) {
 		console.error('[webhook] order notification threw', err);
+	}
+
+	// Every sponsorship gets a thank-you email.
+	if (product?.sponsorship && tx.customerEmail) {
+		try {
+			const res = await fetch('https://api.resend.com/emails', {
+				method: 'POST',
+				headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					from,
+					to: tx.customerEmail,
+					reply_to: to,
+					subject: 'Thank you for your sponsorship',
+					text: [
+						'Thank you.',
+						'',
+						`Your sponsorship (${productName}, ${tx.amount.toLocaleString('en-US')} ${tx.currency}) reaches someone DCI supports through outreach, and the Connection Miles are credited to you.`,
+						tx.meta.leaderboard === 'yes'
+							? 'You asked to appear on the Endowment Fund leaderboard. We will add you once your sponsorship is confirmed.'
+							: '',
+						'',
+						'With gratitude,',
+						'DCI Wellness',
+						'',
+						'Our tools support wellbeing and are not a substitute for treatment.'
+					]
+						.filter((line, i, all) => line !== '' || all[i - 1] !== '')
+						.join('\n')
+				})
+			});
+			if (!res.ok) console.error('[webhook] sponsor thank-you failed', res.status, await res.text());
+		} catch (err) {
+			console.error('[webhook] sponsor thank-you threw', err);
+		}
 	}
 
 	return json({ status: 'ok' });

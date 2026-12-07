@@ -1,7 +1,12 @@
-import type { Handle } from '@sveltejs/kit';
+import { redirect, type Handle } from '@sveltejs/kit';
+import { REDIRECTS } from '$lib/redirects';
 
 // Baseline security headers for every response.
 export const handle: Handle = async ({ event, resolve }) => {
+	// Old addresses keep working (vercel.json handles these first in production).
+	const to = REDIRECTS[event.url.pathname.replace(/\/$/, '') || '/'];
+	if (to) redirect(301, to);
+
 	const response = await resolve(event);
 	response.headers.set('X-Frame-Options', 'SAMEORIGIN');
 	response.headers.set('X-Content-Type-Options', 'nosniff');

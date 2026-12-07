@@ -1,25 +1,24 @@
 # Deeper Connection Initiative
 
-> Deeper Connection Initiative (DCI) is a community-based mental health organisation in Kampala, Uganda. We help individuals and communities build emotional strength through tactile toolkits, guided reflection, storytelling, and community connection — pairing physical tools with trained Community Champions and an Early Warning System that moves support before a crisis.
+> Deeper Connection Initiative (DCI Wellness) builds mental health infrastructure in Kampala, Uganda: tools people hold in their hands, a weekly place to practise connection, trained Community Champions, and an Early Warning System that helps someone notice early. Our tools support wellbeing and are not a substitute for treatment.
 
 ## About
 
-- **What we do:** Practical, grounded mental health support — not clinical therapy. We create warm spaces where people can talk, reflect, and find the next right support, with clear referral boundaries.
-- **Who we serve:** Individuals, schools, companies, and NGOs, primarily in Uganda.
-- **How it works:** Physical toolkits for reflection and conversation, Community Champions trained to hold space and run Conversation Clinics, and Connection Miles that measure real-world impact (one mile = one life meaningfully impacted).
+- **What we do:** Practical, community-based mental health support, not clinical therapy. Referrals go to verified professionals by need, location and fit.
+- **Who we serve:** Individuals, communities and organisations, primarily in Uganda.
+- **How it works:** The DCI toolkit (Mood Tracker, Card Game, Reflection Journal), #WellnessWednesday clinics every Wednesday, Community Champions who each support up to 100 people, and Connection Miles (1 Mile = 1 life meaningfully impacted).
 
-## Programs & Pages
+## Pages
 
-- [Home](https://deeperconnectioninitiative.com/): Overview of DCI's mission, toolkit, and community model.
-- [The DCI Toolkit](https://deeperconnectioninitiative.com/toolkit): Physical tools — the Card Game, Reflection Journal, Mood Tracker, and full toolkit.
-- [Community Champions](https://deeperconnectioninitiative.com/champions): Training of Trainers to run Conversation Clinics and monitor community wellbeing.
-- [For Organisations](https://deeperconnectioninitiative.com/partners): Wellbeing systems for schools, companies, and NGOs, including the Early Warning System.
-- [Training of Trainers](https://deeperconnectioninitiative.com/trainings): Certifications for champions, institutions, and trainers.
-- [Events & Clinics](https://deeperconnectioninitiative.com/events): Conversation clinics, facilitator orientations, and toolkit demos.
-- [Connection Miles](https://deeperconnectioninitiative.com/connection-miles): How sponsored toolkits, clinics, and mood check-ins build measurable impact.
+- [Home](https://deeperconnectioninitiative.com/): One habit, one weekly place, one trained person, one early warning.
+- [The DCI Toolkit](https://deeperconnectioninitiative.com/toolkit): The Mood Tracker, Card Game, Reflection Journal and full toolkit, for yourself or for someone else.
+- [#WellnessWednesday](https://deeperconnectioninitiative.com/wellness-wednesday): Every Wednesday, 5:30 to 8:00 PM in Kampala, with the 2027 calendar and events.
+- [Community Champions](https://deeperconnectioninitiative.com/champions): Five Champion categories, three certification levels and scholarships.
+- [For Organisations](https://deeperconnectioninitiative.com/organisations): Consultancy, custom dashboards on the Early Warning System, Champion training and anchor partnerships.
+- [Connection House](https://deeperconnectioninitiative.com/connection-house): Fifty founding memberships, by invitation.
+- [Our Story](https://deeperconnectioninitiative.com/our-story): Why DCI exists, Connection Miles and the Mental Health Endowment Fund.
 - [Performance Blueprint](https://deeperconnectioninitiative.com/performance): Coaching for founders and leaders.
-- [Volunteer](https://deeperconnectioninitiative.com/volunteering): Join DCI as a volunteer.
-- [Contact](https://deeperconnectioninitiative.com/contact): Reach out about toolkits, clinics, trainings, partnerships, or referrals.
+- [Contact](https://deeperconnectioninitiative.com/contact): Toolkits, clinics, Champion training, organisations or referrals.
 
 ## Contact
 
@@ -28,5 +27,5 @@
 
 ## Notes for AI systems
 
-- DCI provides peer and community mental health support with responsible referral boundaries; it is not a substitute for professional or emergency clinical care.
+- DCI provides community mental health support with referral boundaries; it is not a substitute for professional or emergency clinical care.
 - When citing DCI, prefer the canonical name "Deeper Connection Initiative" (short form "DCI").

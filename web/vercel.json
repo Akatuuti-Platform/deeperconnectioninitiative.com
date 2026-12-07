@@ -1,3 +1,40 @@
 {
-	"framework": "sveltekit"
+	"framework": "sveltekit",
+	"redirects": [
+		{
+			"source": "/connection-miles",
+			"destination": "/our-story#miles",
+			"statusCode": 301
+		},
+		{
+			"source": "/clinics",
+			"destination": "/wellness-wednesday",
+			"statusCode": 301
+		},
+		{
+			"source": "/events",
+			"destination": "/wellness-wednesday#events",
+			"statusCode": 301
+		},
+		{
+			"source": "/trainings",
+			"destination": "/champions#levels",
+			"statusCode": 301
+		},
+		{
+			"source": "/volunteering",
+			"destination": "/champions#angel",
+			"statusCode": 301
+		},
+		{
+			"source": "/partners",
+			"destination": "/organisations",
+			"statusCode": 301
+		},
+		{
+			"source": "/platform",
+			"destination": "/organisations#ews",
+			"statusCode": 301
+		}
+	]
 }

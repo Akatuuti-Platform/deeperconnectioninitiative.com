@@ -1,196 +1,206 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { reveal } from '$lib/actions/reveal';
-	import ToolkitDemo from '$lib/components/pages/sections/toolkit-demo.svelte';
-	import ProductGallery from '$lib/components/product-gallery.svelte';
-	import { Button } from '$lib/components/ui/button';
-	import { cardGamePhotos, journalPhotos, moodTrackerPhotos } from '$lib/product-photos';
-	import { paymentLinks } from '$lib/payment-links';
-	import { ArrowUpRightIcon as ArrowUpRight, SparkleIcon } from 'phosphor-svelte';
+	import { page } from '$app/state';
+	import { replaceState } from '$app/navigation';
+	import Screen from '$lib/components/v2/screen.svelte';
+	import Term from '$lib/components/v2/term.svelte';
+	import MilesBadge from '$lib/components/v2/miles-badge.svelte';
+	import MoodPreview from '$lib/components/v2/mood-preview.svelte';
+	import CardOfTheDay from '$lib/components/v2/card-of-the-day.svelte';
+	import EnquiryForm from '$lib/components/v2/enquiry-form.svelte';
+	import { PRICES, ugx, usd } from '$lib/dci';
 
-	// Autoplay the flipbook previews only when reduced motion isn't requested.
-	let allowMotion = $state(false);
-	onMount(() => {
-		allowMotion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	});
+	// "For me / For someone else" changes every price button. /give opens the
+	// page with "For someone else" already selected.
+	let forSomeone = $state(page.url.searchParams.get('for') === 'someone');
 
-	const products = [
+	function setMode(someone: boolean) {
+		forSomeone = someone;
+		const url = new URL(page.url);
+		if (someone) url.searchParams.set('for', 'someone');
+		else url.searchParams.delete('for');
+		replaceState(url, {});
+	}
+
+	type Tool = {
+		slug: string;
+		id: string;
+		name: string;
+		price: number;
+		miles: string;
+		line: string;
+		photo: string;
+		howTo: string[];
+		sponsor?: { slug: string; usd: number };
+	};
+
+	const tools: Tool[] = [
 		{
+			slug: 'card-game',
+			id: 'card-game',
 			name: 'DCI Card Game',
-			description: 'Conversation prompts for low-pressure emotional check-ins.',
-			price: '69,000 UGX',
-			href: paymentLinks.cardGame,
-			image: '/photos/product-card-game.jpg',
-			images: cardGamePhotos as string[] | null,
-			video: null as string | null,
-			bg: 'bg-dci-blush'
+			price: PRICES.cardGame.ugx,
+			miles: '8 Miles',
+			line: 'Sixty questions that open a conversation, with friends, family or a group.',
+			photo: '/photos/product-card-game.jpg',
+			howTo: [
+				'Play with friends, or pick one card to reflect on alone while you journal.',
+				'Choose cards that match your comfort level. Start with lighter topics.',
+				'Take turns drawing cards and sharing responses.',
+				'Listen without judgment and ask follow-up questions.',
+				'Made for couples, families, friends and support groups.'
+			]
 		},
 		{
-			name: 'DCI Reflection Journal',
-			description: 'Guided pages for processing, naming, and noticing what is happening.',
-			price: '100,000 UGX',
-			href: paymentLinks.journal,
-			image: '/photos/product-journal.jpg',
-			images: journalPhotos as string[] | null,
-			video: '/videos/journal.mp4',
-			bg: 'bg-dci-mist'
+			slug: 'journal',
+			id: 'journal',
+			name: 'Reflection Journal',
+			price: PRICES.journal.ugx,
+			miles: '1 Mile',
+			line: 'A year of guided pages that trace where your patterns came from.',
+			photo: '/photos/product-journal.jpg',
+			howTo: [
+				'Set aside 10 to 15 minutes a day.',
+				'Follow the guided prompts and exercises.',
+				'Be honest with yourself. This is your private space.',
+				'Track patterns in your thoughts and emotions over time.',
+				'Use it alongside your Mood Tracker for deeper insight.'
+			]
 		},
 		{
-			name: 'DCI Mood Tracker',
-			description: 'A simple daily rhythm for noticing emotional patterns over time.',
-			price: '31,000 UGX',
-			href: paymentLinks.moodTracker,
-			image: '/photos/product-mood-tracker.jpg',
-			images: moodTrackerPhotos as string[] | null,
-			video: '/videos/mood-tracker.mp4',
-			bg: 'bg-dci-oat'
+			slug: 'toolkit',
+			id: 'full-toolkit',
+			name: 'Full toolkit',
+			price: PRICES.toolkit.ugx,
+			miles: '10 Miles',
+			line: 'The Card Game, Reflection Journal and Mood Tracker together.',
+			photo: '/photos/product-full-toolkit.jpg',
+			howTo: [
+				'Use all three tools together for the most benefit.',
+				'Share your journey with supportive people.',
+				'Celebrate small wins and progress.'
+			],
+			sponsor: { slug: 'sponsor-toolkit', usd: PRICES.toolkit.usd }
 		}
 	];
 </script>
 
-<section class="relative overflow-hidden pt-28">
-	<div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-		<div class="mb-12 grid gap-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-end">
-			<div class="space-y-6" use:reveal={{ delay: 0, y: 18 }}>
-				<div
-					class="inline-flex items-center gap-2 rounded-full border border-dci-teal/20 bg-dci-teal/5 px-3 py-1"
-				>
-					<SparkleIcon class="size-4 text-dci-teal" weight="duotone" />
-					<span class="text-xs font-semibold uppercase tracking-wide text-dci-teal">
-						Open the kit
-					</span>
-				</div>
-				<div class="space-y-5">
-					<h1
-						class="max-w-4xl text-5xl font-semibold leading-[0.95] tracking-tight text-slate-950 sm:text-6xl lg:text-7xl"
-					>
-						Explore the tools before choosing what fits.
-					</h1>
-					<p class="max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
-						The DCI toolkit is designed to be tactile and practical: cards to open conversation, a
-						journal to shape reflection, and a mood tracker to notice patterns.
-					</p>
-				</div>
-			</div>
-
-			<div
-				use:reveal={{ delay: 120, y: 18 }}
-				class="rounded-[2rem] bg-dci-cream p-6 shadow-dci-lift sm:p-8"
-			>
-				<p class="text-xs font-semibold uppercase tracking-wide text-dci-teal">
-					How to use this page
-				</p>
-				<p class="mt-4 text-2xl font-semibold leading-tight text-slate-950">
-					Tap through the kit demo, then choose the individual tool or full kit that matches your
-					setting.
-				</p>
-			</div>
-		</div>
-
-		<ToolkitDemo />
+<Screen tone="deep" full={false} label="Toolkit">
+	<h1 class="v-h1 max-w-4xl">The toolkit.</h1>
+	<p class="mt-6 max-w-2xl text-xl text-[var(--s-muted)]">
+		Tools you hold in your hands. 10% of every sale goes to the <Term k="endowment-fund" />.
+	</p>
+	<div class="mt-10 inline-flex rounded-full border border-[var(--s-line)] p-1" role="group" aria-label="Who is it for?">
+		<button
+			type="button"
+			aria-pressed={!forSomeone}
+			onclick={() => setMode(false)}
+			class="v-btn min-h-11 px-6 {!forSomeone ? 'bg-v-paper text-v-ink' : ''}">For me</button
+		>
+		<button
+			type="button"
+			aria-pressed={forSomeone}
+			onclick={() => setMode(true)}
+			class="v-btn min-h-11 px-6 {forSomeone ? 'bg-v-paper text-v-ink' : ''}">For someone else</button
+		>
 	</div>
-</section>
+	{#if forSomeone}
+		<p class="mt-5 max-w-2xl text-[var(--s-muted)]">
+			Gift a tool to someone you name, or sponsor one for someone DCI reaches through outreach. Every sponsorship
+			credits you the Miles, and with your agreement adds you to the Endowment Fund leaderboard. One-off for now;
+			monthly sponsorship is coming.
+		</p>
+	{/if}
+</Screen>
 
-<section id="toolkit-products" class="scroll-mt-28 px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
-	<div class="mx-auto max-w-7xl">
-		<div class="mb-8 max-w-3xl space-y-3" use:reveal={{ delay: 0, y: 18 }}>
-			<p class="text-xs font-semibold uppercase tracking-wide text-dci-teal">Choose a tool</p>
-			<h2 class="text-4xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-5xl">
-				Buy one piece or support access to the full kit.
-			</h2>
+<!-- Mood Tracker first -->
+<Screen tone="paper" id="mood-tracker" full={false} label="Mood Tracker">
+	<div class="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+		<div>
+			<h2 class="v-h2">Colour your feelings. See your pattern.</h2>
+			<p class="mt-5 text-lg text-[var(--s-muted)]">
+				{ugx(PRICES.moodTracker.ugx)} ({usd(PRICES.moodTracker.usd)}) · 1 <Term k="connection-miles">Connection Mile</Term> ·
+				10% to the Endowment Fund. The booklet lasts twelve months.
+			</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				{#if forSomeone}
+					<a href="/checkout/mood-tracker?gift=1" class="v-btn v-btn-primary px-6">Gift it <MilesBadge miles="1 Mile" /></a>
+					<a href="/checkout/sponsor-mood-tracker" class="v-btn v-btn-ghost px-6">
+						Sponsor {usd(PRICES.moodTracker.usd)} <MilesBadge miles="1 Mile" />
+					</a>
+				{:else}
+					<a href="/checkout/mood-tracker" class="v-btn v-btn-primary px-6">Buy {ugx(PRICES.moodTracker.ugx)} <MilesBadge miles="1 Mile" /></a>
+				{/if}
+			</div>
+
+			<h3 class="mt-12 font-serif text-2xl font-semibold">How to use it</h3>
+			<ul class="mt-4 space-y-2.5">
+				{#each ['Check in daily, at the same time if you can.', 'Mark your emotions honestly.', 'Look for patterns weekly or monthly.', 'Notice triggers and positive influences.', 'Share insights with people you trust, if you are comfortable.'] as tip}
+					<li class="flex gap-3"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-v-maroon" aria-hidden="true"></span>{tip}</li>
+				{/each}
+			</ul>
+			<p class="mt-6 text-[var(--s-muted)]">A missed day simply stays blank. Each January we remind buyers when it is time for a new booklet.</p>
 		</div>
+		<div>
+			<MoodPreview />
+			<div class="mt-8 rounded-[2rem] bg-v-teal p-6 text-v-paper sm:p-8" data-tone="teal">
+				<p class="font-serif text-2xl font-semibold">Digital check-ins are coming.</p>
+				<p class="mt-2 text-v-paper/85">
+					Soon you can pair your tracker with the free <Term k="early-warning-system" /> for digital check-ins, with
+					fuller insight after a 90-day baseline. Join the list.
+				</p>
+				<div class="v-screen mt-5 rounded-2xl bg-transparent" data-tone="teal">
+					<EnquiryForm
+						topic="Digital check-ins list"
+						submitLabel="Join the list"
+						fixedMessage="Please add me to the digital check-ins list."
+						successText="You are on the list. We will email you when digital check-ins open."
+					/>
+				</div>
+			</div>
+		</div>
+	</div>
+</Screen>
 
-		<div class="grid gap-5 lg:grid-cols-[1fr_1fr_1fr_1.1fr]">
-			{#each products as product, index}
-				<article
-					use:reveal={{ delay: index * 80, y: 18 }}
-					class="dci-soft-hover flex min-h-72 flex-col overflow-hidden rounded-[2rem] border border-dci-teal/12 bg-dci-cream shadow-dci-lift"
-				>
-					<div
-						class={`relative overflow-hidden ${product.bg} ${product.images ? '' : 'aspect-[4/3]'}`}
-					>
-						{#if product.images}
-							<ProductGallery
-								images={product.images}
-								alt={product.name}
-								video={product.video}
-								poster={product.image}
-								dynamicAspect
-							/>
-						{:else if product.video}
-							<video
-								src={product.video}
-								poster={product.image}
-								autoplay={allowMotion}
-								loop
-								muted
-								playsinline
-								preload="none"
-								aria-label={`${product.name} preview`}
-								class="h-full w-full object-cover"
-							></video>
-						{:else}
-							<img
-								src={product.image}
-								alt={product.name}
-								loading="lazy"
-								class="h-full w-full object-cover"
-							/>
+<!-- The other tools -->
+{#each tools as tool, i}
+	<Screen tone={i % 2 === 0 ? 'teal' : 'paper'} id={tool.id} full={false} label={tool.name}>
+		<div class="grid items-center gap-12 lg:grid-cols-2">
+			<img src={tool.photo} alt={tool.name} loading="lazy" class="w-full rounded-[2rem] object-cover shadow-dci-panel {i % 2 ? 'lg:order-2' : ''}" />
+			<div>
+				<h2 class="v-h2">{tool.name}</h2>
+				<p class="mt-4 text-lg text-[var(--s-muted)]">{tool.line}</p>
+				<p class="mt-3 font-semibold">{ugx(tool.price)} · {tool.miles}</p>
+				<div class="mt-7 flex flex-wrap gap-3">
+					{#if forSomeone}
+						<a href={`/checkout/${tool.slug}?gift=1`} class="v-btn v-btn-primary px-6">Gift it <MilesBadge miles={tool.miles} /></a>
+						{#if tool.sponsor}
+							<a href={`/checkout/${tool.sponsor.slug}`} class="v-btn v-btn-ghost px-6">
+								Sponsor {usd(tool.sponsor.usd)} <MilesBadge miles={tool.miles} />
+							</a>
 						{/if}
-					</div>
-					<div class="flex flex-1 flex-col justify-between p-6">
-						<div>
-							<h3 class="text-2xl font-semibold leading-tight text-slate-950">{product.name}</h3>
-							<p class="mt-3 text-sm leading-relaxed text-slate-700">{product.description}</p>
-						</div>
-						<div class="mt-8">
-							<p class="text-lg font-bold text-dci-teal-deep">{product.price}</p>
-							<Button
-								href={product.href}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="mt-4 rounded-full"
-							>
-								Get this tool
-								<ArrowUpRight class="size-4" weight="regular" />
-							</Button>
-						</div>
-					</div>
-				</article>
-			{/each}
-
-			<article
-				use:reveal={{ delay: 260, y: 18 }}
-				class="flex min-h-72 flex-col justify-between rounded-[2rem] bg-dci-teal-deep p-6 text-dci-cream shadow-dci-lift"
-			>
-				<div>
-					<p class="text-xs font-semibold uppercase tracking-wide text-dci-cream/70">
-						Complete kit
-					</p>
-					<h3 class="mt-4 text-3xl font-semibold leading-tight text-white">All tools together.</h3>
-					<p class="mt-3 text-sm leading-relaxed text-dci-cream/72">
-						Card Game, Reflection Journal, Mood Tracker, and QR access bundled for personal and
-						group support.
-					</p>
+					{:else}
+						<a href={`/checkout/${tool.slug}`} class="v-btn v-btn-primary px-6">Buy <MilesBadge miles={tool.miles} /></a>
+					{/if}
 				</div>
-				<div class="mt-8 flex flex-col gap-3">
-					<Button
-						href={paymentLinks.toolkit} target="_blank" rel="noopener noreferrer"
-						size="lg"
-						class="rounded-full bg-dci-cream text-dci-teal-deep hover:bg-white"
-					>
-						Buy complete kit
-					</Button>
-					<Button
-						href={paymentLinks.donation} target="_blank" rel="noopener noreferrer"
-						size="lg"
-						variant="outline"
-						class="rounded-full border-dci-cream/30 bg-transparent text-dci-cream hover:bg-dci-cream/10"
-					>
-						Sponsor a kit
-					</Button>
-				</div>
-			</article>
+				<h3 class="mt-10 font-serif text-xl font-semibold">How to use it</h3>
+				<ul class="mt-3 space-y-2">
+					{#each tool.howTo as tip}
+						<li class="flex gap-3"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-[var(--s-accent)]" aria-hidden="true"></span>{tip}</li>
+					{/each}
+				</ul>
+			</div>
 		</div>
+	</Screen>
+{/each}
+
+<Screen tone="paper" id="card-of-the-day" full={false} label="Card of the day">
+	<div class="grid items-center gap-10 lg:grid-cols-2">
+		<div>
+			<h2 class="v-h2">Card of the day.</h2>
+			<p class="mt-5 text-lg text-[var(--s-muted)]">
+				One question from the DCI Card Game, the same for everyone today. Sit with it, share it, or write about it.
+			</p>
+		</div>
+		<CardOfTheDay />
 	</div>
-</section>
+</Screen>

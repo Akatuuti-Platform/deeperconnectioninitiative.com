@@ -1,6 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { createPayment, getProduct } from '$lib/server/flutterwave';
-import { CLINIC_VENUE, formatClinicDate, isClinicDate } from '$lib/clinics';
+import { clinicFor, formatClinicDate, isClinicDate } from '$lib/clinics';
 import type { Actions, PageServerLoad } from './$types';
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -22,15 +22,17 @@ export const load: PageServerLoad = ({ params, url }) => {
 	// seat. Send them back to pick a current date instead.
 	const requestedDate = url.searchParams.get('date');
 	if (params.slug === 'clinic' && requestedDate && !isClinicDate(requestedDate)) {
-		redirect(303, '/clinics');
+		redirect(303, '/wellness-wednesday');
 	}
 
 	const clinicDate = clinicDateFrom(params.slug, requestedDate);
+	const clinic = clinicDate ? clinicFor(new Date(clinicDate)) : null;
 	return {
 		product,
 		clinicDate,
 		clinicDateLabel: clinicDate ? formatClinicDate(new Date(clinicDate)) : null,
-		clinicVenue: clinicDate ? CLINIC_VENUE : null
+		clinicVenue: clinic ? `${clinic.format}${clinic.topic ? `: ${clinic.topic}` : ''} · ${clinic.venue}` : null,
+		gift: Boolean(product.giftable && url.searchParams.get('gift'))
 	};
 };
 
@@ -48,6 +50,11 @@ export const actions: Actions = {
 		}
 
 		const email = String(data.get('email') ?? '').trim();
+		// A gift names the person it is for; a sponsor may agree to appear on the
+		// Endowment Fund leaderboard. Both travel on the payment as meta.
+		const giftTo = product.giftable ? String(data.get('giftTo') ?? '').trim().slice(0, 80) : '';
+		const leaderboardName = product.sponsorship ? String(data.get('leaderboardName') ?? '').trim().slice(0, 80) : '';
+		const leaderboard = product.sponsorship && data.get('leaderboard') === 'yes';
 		const rawAmount = String(data.get('amount') ?? '').trim();
 		const values = { email, amount: rawAmount };
 
@@ -56,7 +63,7 @@ export const actions: Actions = {
 		// so nobody pays for a seat believing it is dated when it is not.
 		const submittedDate = String(data.get('date') ?? '') || null;
 		if (params.slug === 'clinic' && submittedDate && !isClinicDate(submittedDate)) {
-			redirect(303, '/clinics');
+			redirect(303, '/wellness-wednesday');
 		}
 		const clinicDate = clinicDateFrom(params.slug, submittedDate);
 
@@ -82,7 +89,12 @@ export const actions: Actions = {
 			amount: amount as number,
 			customer: { email },
 			redirectUrl: `${url.origin}/payment/callback`,
-			meta: clinicDate ? { clinic_date: clinicDate } : undefined,
+			meta: {
+				...(clinicDate ? { clinic_date: clinicDate } : {}),
+				...(giftTo ? { gift_to: giftTo } : {}),
+				...(product.sponsorship ? { leaderboard: leaderboard ? 'yes' : 'no' } : {}),
+				...(leaderboard && leaderboardName ? { leaderboard_name: leaderboardName } : {})
+			},
 			description: dateLabel ? `${product.name}, ${dateLabel}` : undefined
 		});
 

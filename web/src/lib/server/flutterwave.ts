@@ -10,6 +10,12 @@ export type Product = {
 	description: string;
 	/** Fixed price in UGX. Null means the supporter chooses the amount (donations). */
 	amount: number | null;
+	/** USD equivalent shown as text beside UGX for supporters abroad. Charged in UGX. */
+	usd?: number;
+	/** Sponsorships credit the sponsor's Miles and get a thank-you email. */
+	sponsorship?: boolean;
+	/** Can be bought as a gift for a named person. */
+	giftable?: boolean;
 };
 
 export const products: Record<string, Product> = {
@@ -18,25 +24,29 @@ export const products: Record<string, Product> = {
 		name: 'The Full Toolkit',
 		description:
 			'Card Game, Reflection Journal, Mood Tracker, and QR access bundled for everyday self-awareness, group facilitation, and community support.',
-		amount: 200_000
+		amount: 200_000,
+		giftable: true
 	},
 	'card-game': {
 		slug: 'card-game',
 		name: 'DCI Card Game',
 		description: 'Guided conversation prompts that open up honest reflection, solo or in groups.',
-		amount: 69_000
+		amount: 69_000,
+		giftable: true
 	},
 	journal: {
 		slug: 'journal',
 		name: 'DCI Reflection Journal',
 		description: 'Structured journaling that turns daily reflection into emotional strength.',
-		amount: 100_000
+		amount: 100_000,
+		giftable: true
 	},
 	'mood-tracker': {
 		slug: 'mood-tracker',
 		name: 'DCI Mood Tracker',
 		description: 'A simple tactile tool for noticing patterns in how you feel, day by day.',
-		amount: 31_000
+		amount: 31_000,
+		giftable: true
 	},
 	't-shirt': {
 		slug: 't-shirt',
@@ -55,21 +65,34 @@ export const products: Record<string, Product> = {
 		slug: 'sponsor-toolkit',
 		name: 'Sponsor a Full Toolkit',
 		description:
-			'Puts a complete toolkit into the hands of someone who cannot buy one. Ten Connection Miles, ten lives meaningfully impacted, none of them yours.',
-		amount: 200_000
+			'Puts a complete toolkit into the hands of someone who cannot buy one. Ten Connection Miles, credited to you.',
+		amount: 200_000,
+		usd: 50,
+		sponsorship: true
+	},
+	'sponsor-mood-tracker': {
+		slug: 'sponsor-mood-tracker',
+		name: 'Sponsor a Mood Tracker',
+		description:
+			'Puts a Mood Tracker into the hands of someone DCI reaches through outreach. One Connection Mile, credited to you.',
+		amount: 31_000,
+		usd: 7.75,
+		sponsorship: true
 	},
 	'sponsor-scholarship': {
 		slug: 'sponsor-scholarship',
 		name: 'Sponsor a Champion Scholarship',
 		description:
-			'Funds a full Community Champion certification for someone who cannot pay for it, so a whole community gains a trained facilitator.',
-		amount: 500_000
+			'Funds a full Community Champion certification for a mental health advocate who cannot pay for it. Fifty Connection Miles, credited to you.',
+		amount: 500_000,
+		usd: 125,
+		sponsorship: true
 	},
 	'champion-deposit': {
 		slug: 'champion-deposit',
 		name: 'Community Champion Waitlist Deposit',
 		description:
-			'A 30 per cent deposit that reserves your place on the waitlist for Community Champion certification. The balance of 350,000 UGX is due before training begins. Training days are announced at the next Conversation Clinic.',
+			'A 30 per cent deposit that reserves your seat for Community Champion certification. The balance of 350,000 UGX is due before training begins. Training days are announced at #WellnessWednesday.',
 		amount: 150_000
 	},
 	'cert-foundation': {
@@ -94,15 +117,16 @@ export const products: Record<string, Product> = {
 		slug: 'clinic',
 		name: 'Conversation Clinic Seat',
 		description:
-			'One seat at the next Wellness Wednesday Conversation Clinic: a peer-led session with a trained Champion and the full DCI toolkit. Booking checks you in and counts your Connection Mile.',
+			'One seat at a #WellnessWednesday Conversation Clinic: a facilitated 150-minute experience where people practise connection through structured conversation and play. Booking checks you in and counts your Connection Miles.',
 		amount: 20_000
 	},
 	donate: {
 		slug: 'donate',
-		name: 'Sponsor a Toolkit',
+		name: 'Sponsor DCI',
 		description:
-			'Your donation puts healing tools in the hands of someone who could not otherwise afford them.',
-		amount: null
+			'Choose an amount. Your sponsorship puts tools in the hands of someone who could not otherwise afford them.',
+		amount: null,
+		sponsorship: true
 	}
 };
 
@@ -183,7 +207,19 @@ export type VerifiedTransaction = {
 	currency: string;
 	txRef: string;
 	customerEmail: string;
+	meta: Record<string, string>;
 };
+
+/** Flutterwave returns meta as an object, or as a list of {metaname, metavalue}. */
+function metaFrom(raw: unknown): Record<string, string> {
+	const out: Record<string, string> = {};
+	if (Array.isArray(raw)) {
+		for (const m of raw) if (m?.metaname) out[String(m.metaname)] = String(m.metavalue ?? '');
+	} else if (raw && typeof raw === 'object') {
+		for (const [k, v] of Object.entries(raw)) out[k] = String(v ?? '');
+	}
+	return out;
+}
 
 export async function verifyTransaction(
 	fetchFn: typeof fetch,
@@ -210,7 +246,8 @@ export async function verifyTransaction(
 			amount: Number(body.data.amount ?? 0),
 			currency: String(body.data.currency ?? ''),
 			txRef: String(body.data.tx_ref ?? ''),
-			customerEmail: String(body.data.customer?.email ?? '')
+			customerEmail: String(body.data.customer?.email ?? ''),
+			meta: metaFrom(body.data.meta)
 		};
 	} catch (err) {
 		console.error('[payments] verify threw', err);
