@@ -48,7 +48,7 @@
 			aria-modal="true"
 			aria-labelledby="help-title"
 			data-tone="paper"
-			class="v-screen relative max-h-[90svh] w-full max-w-lg overflow-y-auto rounded-t-[2rem] p-6 shadow-dci-panel sm:rounded-[2rem] sm:p-8"
+			class="v-screen relative max-h-[90svh] w-full max-w-lg overflow-y-auto p-6 shadow-dci-panel sm:p-8"
 		>
 			<button
 				type="button"
@@ -59,7 +59,7 @@
 			>
 				<XIcon class="size-5" weight="bold" />
 			</button>
-			<h2 id="help-title" class="pr-14 font-serif text-3xl font-semibold tracking-tight">Get help now</h2>
+			<h2 id="help-title" class="pr-14 font-serif text-3xl font-[420] tracking-[-0.02em] tracking-tight">Get help now</h2>
 
 			{#if showNumbers}
 				<ul class="mt-6 space-y-3">
@@ -67,7 +67,7 @@
 						<li>
 							<a
 								href={`tel:${c.number.replace(/\s/g, '')}`}
-								class="v-link flex items-center justify-between rounded-2xl bg-v-maroon px-5 py-4 text-v-paper"
+								class="v-link flex items-center justify-between bg-v-maroon px-5 py-4 text-v-paper"
 							>
 								<span>{c.label}</span><span class="text-lg font-semibold">{c.number}</span>
 							</a>
@@ -75,12 +75,12 @@
 					{/each}
 				</ul>
 			{:else}
-				<p class="mt-6 rounded-2xl bg-v-maroon px-5 py-4 text-lg font-semibold text-v-paper">
+				<p class="mt-6 bg-v-maroon px-5 py-4 text-lg font-semibold text-v-paper">
 					If you are in danger, call your local emergency number.
 				</p>
 			{/if}
 
-			<h3 class="mt-8 font-serif text-xl font-semibold">Find a professional</h3>
+			<h3 class="mt-8 font-serif text-xl font-[420] tracking-[-0.02em]">Find a professional</h3>
 			<div class="mt-3">
 				<ProfessionalList />
 			</div>

@@ -63,7 +63,7 @@
 
 <Screen tone="night" photo="/photos/events/event-4.jpg" photoAlt="People talking at a DCI Conversation Clinic" eager label="#WellnessWednesday">
 	<h1 class="v-h1">#WellnessWednesday</h1>
-	<p class="mt-6 max-w-2xl text-xl text-[var(--s-muted)]">
+	<p class="v-lede mt-8">
 		Every Wednesday, 5:30 to 8:00 PM: a DCI <Term k="conversation-clinic" />, a facilitated 150-minute experience where
 		people practise connection through structured conversation and play. Not therapy, and not a lecture.
 	</p>
@@ -86,7 +86,7 @@
 			</p>
 		</div>
 		<div>
-			<h3 class="font-serif text-2xl font-semibold">Coming up</h3>
+			<h3 class="font-serif text-3xl font-[420] tracking-[-0.02em]">Coming up</h3>
 			<ul class="mt-4 divide-y divide-[var(--s-line)] border-y border-[var(--s-line)]">
 				{#each data.upcoming as c}
 					<li class="flex flex-wrap items-center justify-between gap-3 py-4">
@@ -107,7 +107,7 @@
 	<ul class="mt-12 grid gap-10 lg:grid-cols-3">
 		{#each formats as f}
 			<li class="border-t border-[var(--s-line)] pt-6">
-				<h3 class="font-serif text-3xl font-semibold"><Term k={f.k}>{f.name}</Term></h3>
+				<h3 class="font-serif text-3xl font-[420] tracking-[-0.02em]"><Term k={f.k}>{f.name}</Term></h3>
 				<p class="mt-2 text-sm text-[var(--s-muted)]">{f.when}</p>
 				<p class="mt-4">{f.what}</p>
 				<p class="mt-4 text-sm text-[var(--s-muted)]">Builds: {f.builds}</p>
@@ -132,7 +132,7 @@
 			</p>
 		</div>
 		<div>
-			<h3 class="font-serif text-3xl font-semibold">Your first clinic, in five steps.</h3>
+			<h3 class="font-serif text-3xl font-[420] tracking-[-0.02em]">Your first clinic, in five steps.</h3>
 			<ol class="mt-6 space-y-4">
 				{#each ['Check in', 'Icebreaker', 'Main experience', 'Card Game', 'Reflect'] as step, i}
 					<li class="flex items-center gap-4">
@@ -222,11 +222,11 @@
 		<li class="flex items-center gap-2"><span class="size-3 rotate-45 rounded-sm bg-v-paper"></span> Event</li>
 	</ul>
 
-	<div class="mt-8 min-h-28 rounded-2xl border border-[var(--s-line)] p-5" aria-live="polite">
+	<div class="mt-8 min-h-28 border border-[var(--s-line)] p-5" aria-live="polite">
 		{#if !selected}
 			<p class="text-[var(--s-muted)]">Tap a dot to see its details.</p>
 		{:else if selected.kind === 'clinic'}
-			<p class="font-serif text-2xl font-semibold">{formatClinicDate(new Date(selected.clinic.iso))}</p>
+			<p class="font-serif text-3xl font-[420] tracking-[-0.02em]">{formatClinicDate(new Date(selected.clinic.iso))}</p>
 			<p class="mt-1">
 				{selected.clinic.format}{#if selected.clinic.topic}: {selected.clinic.topic}{/if} · {CLINIC_TIME} · {selected.clinic.venue}
 			</p>
@@ -235,11 +235,11 @@
 				<a href={`/checkout/clinic?date=${selected.clinic.iso}`} class="v-btn v-btn-primary mt-4 min-h-10 px-5 text-sm">Save your seat</a>
 			{/if}
 		{:else if selected.kind === 'share'}
-			<p class="font-serif text-2xl font-semibold">Share & Connect · {formatClinicDate(new Date(selected.iso))}</p>
+			<p class="font-serif text-3xl font-[420] tracking-[-0.02em]">Share & Connect · {formatClinicDate(new Date(selected.iso))}</p>
 			<p class="mt-1">Community outreach, 12:00 to 5:00 PM, run by <Term k="dci-angels" />.</p>
 			<a href="/champions#angel" class="v-btn v-btn-primary mt-4 min-h-10 px-5 text-sm">Join the DCI Angels</a>
 		{:else}
-			<p class="font-serif text-2xl font-semibold">{selected.name} · {selected.month} {data.year}</p>
+			<p class="font-serif text-3xl font-[420] tracking-[-0.02em]">{selected.name} · {selected.month} {data.year}</p>
 			<p class="mt-1 text-[var(--s-muted)]">Date and venue are announced to the list first.</p>
 		{/if}
 	</div>
@@ -249,13 +249,13 @@
 	<div class="grid gap-12 lg:grid-cols-2">
 		<div>
 			<h2 class="v-h2">Events.</h2>
-			<p class="mt-5 text-lg text-[var(--s-muted)]">
+			<p class="v-lede mt-6">
 				Endowment Fund Luncheons in January, April and July. The fourth gathering is the Mental Health Gala in October,
 				around World Mental Health Day.
 			</p>
 		</div>
 		<div>
-			<h3 class="font-serif text-3xl font-semibold">Also every weekday: <Term k="morning-movement" /></h3>
+			<h3 class="font-serif text-3xl font-[420] tracking-[-0.02em]">Also every weekday: <Term k="morning-movement" /></h3>
 			<p class="mt-4 text-lg text-[var(--s-muted)]">
 				7:00 to 8:00 AM, Monday to Friday. Dancing and meditation at Connection House, live-streamed.
 			</p>
@@ -275,7 +275,7 @@
 			{/each}
 		</ul>
 	{:else}
-		<p class="mt-5 max-w-2xl text-lg text-[var(--s-muted)]">
+		<p class="v-lede mt-6">
 			Sessions are recorded and will be listed here by topic as they happen. Join the list to hear when the first ones
 			are up.
 		</p>

@@ -30,11 +30,11 @@
 	let errors = $state<Record<string, string>>({});
 
 	const field =
-		'mt-1.5 w-full rounded-2xl border border-[var(--s-line)] bg-transparent px-4 py-3 text-base text-[var(--s-fg)] placeholder:text-[var(--s-muted)] focus:border-[var(--s-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--s-accent)]/40';
+		'mt-1.5 w-full border border-[var(--s-line)] bg-transparent px-4 py-3 text-base text-[var(--s-fg)] placeholder:text-[var(--s-muted)] focus:border-[var(--s-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--s-accent)]/40';
 </script>
 
 {#if sent}
-	<p role="status" class="rounded-2xl border border-[var(--s-line)] px-5 py-4 text-lg">{successText}</p>
+	<p role="status" class=" border border-[var(--s-line)] px-5 py-4 text-lg">{successText}</p>
 {:else}
 	<form
 		method="POST"

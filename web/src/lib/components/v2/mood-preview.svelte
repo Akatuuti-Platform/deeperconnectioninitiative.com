@@ -18,8 +18,8 @@
 	const filled = $derived(days.filter((d) => d !== null).length);
 </script>
 
-<div class="rounded-[2rem] border border-[var(--s-line)] p-5 sm:p-8">
-	<p class="font-serif text-2xl font-semibold">How was your day?</p>
+<div class="border border-[var(--s-line)] p-5 sm:p-8">
+	<p class="font-serif text-3xl font-[420] tracking-[-0.02em]">How was your day?</p>
 	<div class="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Pick a colour">
 		{#each MOOD_COLOURS as c, i}
 			<button
@@ -44,7 +44,7 @@
 					type="button"
 					onclick={() => colourDay(i)}
 					aria-label={`Day ${i + 1}${d !== null ? `, ${MOOD_COLOURS[d].name}` : ''}`}
-					class="v-link flex aspect-square w-full items-center justify-center rounded-lg border border-[var(--s-line)] text-sm font-semibold transition-colors"
+					class="v-link flex aspect-square w-full items-center justify-center border border-[var(--s-line)] text-sm font-semibold transition-colors"
 					style:background-color={d !== null ? MOOD_COLOURS[d].hex : 'transparent'}
 					style:color={d !== null && ['Sick', 'Angry', 'Bored', 'Sad', 'Depressed'].includes(MOOD_COLOURS[d].name) ? '#fff' : undefined}
 				>

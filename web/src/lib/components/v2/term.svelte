@@ -12,7 +12,7 @@
 <span class="relative inline">
 	<button
 		type="button"
-		class="cursor-help underline decoration-dotted decoration-1 underline-offset-[5px] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+		class="cursor-help [letter-spacing:inherit] [text-transform:inherit] underline decoration-dotted decoration-1 underline-offset-[5px] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
 		aria-describedby={id}
 		aria-expanded={open}
 		onclick={() => (open = !open)}
@@ -25,7 +25,7 @@
 	><span
 		role="tooltip"
 		{id}
-		class="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 w-[min(18rem,80vw)] -translate-x-1/2 rounded-xl bg-v-ink px-4 py-3 text-left font-sans text-sm leading-snug font-normal tracking-normal text-v-paper shadow-dci-lift"
+		class="pointer-events-none absolute bottom-full left-1/2 z-40 mb-2 w-[min(18rem,80vw)] -translate-x-1/2 bg-v-ink px-4 py-3 text-left font-sans text-sm leading-snug font-normal tracking-normal normal-case text-v-paper shadow-dci-lift"
 		class:hidden={!open}
 	>
 		<strong class="block font-semibold">{entry.term}</strong>{entry.definition}

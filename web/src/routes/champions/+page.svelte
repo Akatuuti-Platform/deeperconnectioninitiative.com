@@ -81,7 +81,7 @@
 
 <Screen tone="deep" photo="/photos/champion-training-hero.jpg" photoAlt="Two DCI Champions leading a session" eager label="Champions">
 	<h1 class="v-h1 max-w-4xl">One Champion. One hundred people.</h1>
-	<p class="mt-6 max-w-2xl text-xl text-[var(--s-muted)]">
+	<p class="v-lede mt-8">
 		A <Term k="community-champion">Champion</Term> is a trained person who supports up to 100 people: encouraging, connecting
 		and referring early. Every person a Champion supports gets a Mood Tracker.
 	</p>
@@ -95,10 +95,14 @@
 	<a href="#community" class="v-btn v-btn-primary mt-10 px-6">Reserve a seat <MilesBadge miles="50 Miles" /></a>
 </Screen>
 
-<nav aria-label="Champion categories" class="sticky top-[4.75rem] z-30 border-y border-v-ink/10 bg-v-paper/95 backdrop-blur sm:top-[5rem]">
-	<ul class="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 sm:px-8">
-		{#each categories as c}
-			<li class="shrink-0"><a href={`#${c.id}`} class="v-link inline-flex min-h-10 items-center rounded-full border border-v-ink/15 px-4 text-sm font-semibold text-v-ink hover:bg-v-ink/5">{c.name}</a></li>
+<nav aria-label="Champion categories" class="sticky top-0 z-30 border-b border-v-ink/10 bg-v-paper/90 text-v-ink backdrop-blur-xl" data-tone="paper">
+	<ul class="mx-auto flex max-w-[90rem] gap-8 overflow-x-auto px-6 sm:px-10 lg:px-16">
+		{#each categories as c, i}
+			<li class="shrink-0">
+				<a href={`#${c.id}`} class="v-link v-underline inline-flex min-h-14 items-center gap-2 text-[0.72rem] font-semibold tracking-[0.16em] uppercase">
+					<span class="opacity-45">0{i + 1}</span>{c.name}
+				</a>
+			</li>
 		{/each}
 	</ul>
 </nav>
@@ -107,7 +111,7 @@
 	<Screen tone={i % 2 === 0 ? 'paper' : 'teal'} id={c.id} full={false} label={c.name}>
 		<div class="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
 			<div>
-				<p class="text-sm text-[var(--s-muted)]">0{i + 1} of 05</p>
+				<p class="v-label">0{i + 1} of 05</p>
 				<h2 class="v-h2 mt-2">{c.name}</h2>
 			</div>
 			<div>
@@ -125,7 +129,7 @@
 					<button type="button" class="v-btn v-btn-primary mt-8 px-6" onclick={() => (openForm = c.id)}>{c.action.label}</button>
 				{/if}
 				{#if c.id === 'professional'}
-					<h3 class="mt-10 font-serif text-xl font-semibold">The verified network</h3>
+					<h3 class="mt-10 font-serif text-xl font-[420] tracking-[-0.02em]">The verified network</h3>
 					<div class="mt-3"><ProfessionalList /></div>
 				{/if}
 			</div>
@@ -138,7 +142,7 @@
 	<ul class="mt-10 divide-y divide-[var(--s-line)] border-y border-[var(--s-line)]">
 		{#each levels as l}
 			<li class="grid gap-4 py-6 md:grid-cols-[1.2fr_1.4fr_auto] md:items-center">
-				<p class="font-serif text-2xl font-semibold">{l.name}</p>
+				<p class="font-serif text-3xl font-[420] tracking-[-0.02em]">{l.name}</p>
 				<p class="text-[var(--s-muted)]">{l.covers}</p>
 				<div class="flex flex-wrap items-center gap-4">
 					<span class="font-semibold">{l.price}</span>

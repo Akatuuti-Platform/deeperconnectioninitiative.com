@@ -84,32 +84,49 @@
 	];
 </script>
 
-<Screen tone="deep" full={false} label="Toolkit">
-	<h1 class="v-h1 max-w-4xl">The toolkit.</h1>
-	<p class="mt-6 max-w-2xl text-xl text-[var(--s-muted)]">
-		Tools you hold in your hands. 10% of every sale goes to the <Term k="endowment-fund" />.
-	</p>
-	<div class="mt-10 inline-flex rounded-full border border-[var(--s-line)] p-1" role="group" aria-label="Who is it for?">
-		<button
-			type="button"
-			aria-pressed={!forSomeone}
-			onclick={() => setMode(false)}
-			class="v-btn min-h-11 px-6 {!forSomeone ? 'bg-v-paper text-v-ink' : ''}">For me</button
-		>
-		<button
-			type="button"
-			aria-pressed={forSomeone}
-			onclick={() => setMode(true)}
-			class="v-btn min-h-11 px-6 {forSomeone ? 'bg-v-paper text-v-ink' : ''}">For someone else</button
-		>
+<Screen tone="deep" eager label="Toolkit">
+	<div class="grid items-center gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+		<div class="v-reveal">
+			<p class="v-label">The DCI toolkit</p>
+			<h1 class="v-display mt-6">The <em>toolkit.</em></h1>
+			<p class="v-lede mt-8">
+				Tools you hold in your hands. 10% of every sale goes to the <Term k="endowment-fund" />.
+			</p>
+			<div class="mt-10 flex gap-8 border-b border-[var(--s-line)]" role="group" aria-label="Who is it for?">
+				{#each [[false, 'For me'], [true, 'For someone else']] as [value, text]}
+					<button
+						type="button"
+						aria-pressed={forSomeone === value}
+						onclick={() => setMode(value as boolean)}
+						class="v-link relative -mb-px pb-4 text-[0.78rem] font-semibold tracking-[0.18em] uppercase transition-opacity duration-300 {forSomeone ===
+						value
+							? 'opacity-100'
+							: 'opacity-55 hover:opacity-90'}"
+					>
+						{text}
+						<span
+							class="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-v-gold transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] {forSomeone ===
+							value
+								? 'scale-x-100'
+								: 'scale-x-0'}"
+						></span>
+					</button>
+				{/each}
+			</div>
+			{#if forSomeone}
+				<p class="mt-6 max-w-xl text-[var(--s-muted)]">
+					Gift a tool to someone you name, or sponsor one for someone DCI reaches through outreach. Every sponsorship
+					credits you the Miles, and with your agreement adds you to the Endowment Fund leaderboard. One-off for now;
+					monthly sponsorship is coming.
+				</p>
+			{/if}
+		</div>
+		<img
+			src="/photos/product-full-toolkit.jpg"
+			alt="The full DCI toolkit: Mood Tracker, Card Game and Reflection Journal"
+			class="w-full shadow-[0_50px_90px_-40px_rgb(0_0_0/0.6)]"
+		/>
 	</div>
-	{#if forSomeone}
-		<p class="mt-5 max-w-2xl text-[var(--s-muted)]">
-			Gift a tool to someone you name, or sponsor one for someone DCI reaches through outreach. Every sponsorship
-			credits you the Miles, and with your agreement adds you to the Endowment Fund leaderboard. One-off for now;
-			monthly sponsorship is coming.
-		</p>
-	{/if}
 </Screen>
 
 <!-- Mood Tracker first -->
@@ -117,7 +134,7 @@
 	<div class="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
 		<div>
 			<h2 class="v-h2">Colour your feelings. See your pattern.</h2>
-			<p class="mt-5 text-lg text-[var(--s-muted)]">
+			<p class="v-lede mt-6">
 				{ugx(PRICES.moodTracker.ugx)} ({usd(PRICES.moodTracker.usd)}) · 1 <Term k="connection-miles">Connection Mile</Term> ·
 				10% to the Endowment Fund. The booklet lasts twelve months.
 			</p>
@@ -132,7 +149,7 @@
 				{/if}
 			</div>
 
-			<h3 class="mt-12 font-serif text-2xl font-semibold">How to use it</h3>
+			<h3 class="mt-12 font-serif text-3xl font-[420] tracking-[-0.02em]">How to use it</h3>
 			<ul class="mt-4 space-y-2.5">
 				{#each ['Check in daily, at the same time if you can.', 'Mark your emotions honestly.', 'Look for patterns weekly or monthly.', 'Notice triggers and positive influences.', 'Share insights with people you trust, if you are comfortable.'] as tip}
 					<li class="flex gap-3"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-v-maroon" aria-hidden="true"></span>{tip}</li>
@@ -142,13 +159,13 @@
 		</div>
 		<div>
 			<MoodPreview />
-			<div class="mt-8 rounded-[2rem] bg-v-teal p-6 text-v-paper sm:p-8" data-tone="teal">
-				<p class="font-serif text-2xl font-semibold">Digital check-ins are coming.</p>
+			<div class="mt-8 bg-v-teal p-6 text-v-paper sm:p-8" data-tone="teal">
+				<p class="font-serif text-3xl font-[420] tracking-[-0.02em]">Digital check-ins are coming.</p>
 				<p class="mt-2 text-v-paper/85">
 					Soon you can pair your tracker with the free <Term k="early-warning-system" /> for digital check-ins, with
 					fuller insight after a 90-day baseline. Join the list.
 				</p>
-				<div class="v-screen mt-5 rounded-2xl bg-transparent" data-tone="teal">
+				<div class="v-screen mt-5 bg-transparent" data-tone="teal">
 					<EnquiryForm
 						topic="Digital check-ins list"
 						submitLabel="Join the list"
@@ -165,7 +182,7 @@
 {#each tools as tool, i}
 	<Screen tone={i % 2 === 0 ? 'teal' : 'paper'} id={tool.id} full={false} label={tool.name}>
 		<div class="grid items-center gap-12 lg:grid-cols-2">
-			<img src={tool.photo} alt={tool.name} loading="lazy" class="w-full rounded-[2rem] object-cover shadow-dci-panel {i % 2 ? 'lg:order-2' : ''}" />
+			<img src={tool.photo} alt={tool.name} loading="lazy" class="w-full object-cover shadow-dci-panel {i % 2 ? 'lg:order-2' : ''}" />
 			<div>
 				<h2 class="v-h2">{tool.name}</h2>
 				<p class="mt-4 text-lg text-[var(--s-muted)]">{tool.line}</p>
@@ -182,7 +199,7 @@
 						<a href={`/checkout/${tool.slug}`} class="v-btn v-btn-primary px-6">Buy <MilesBadge miles={tool.miles} /></a>
 					{/if}
 				</div>
-				<h3 class="mt-10 font-serif text-xl font-semibold">How to use it</h3>
+				<h3 class="mt-10 font-serif text-xl font-[420] tracking-[-0.02em]">How to use it</h3>
 				<ul class="mt-3 space-y-2">
 					{#each tool.howTo as tip}
 						<li class="flex gap-3"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-[var(--s-accent)]" aria-hidden="true"></span>{tip}</li>
@@ -197,7 +214,7 @@
 	<div class="grid items-center gap-10 lg:grid-cols-2">
 		<div>
 			<h2 class="v-h2">Card of the day.</h2>
-			<p class="mt-5 text-lg text-[var(--s-muted)]">
+			<p class="v-lede mt-6">
 				One question from the DCI Card Game, the same for everyone today. Sit with it, share it, or write about it.
 			</p>
 		</div>

@@ -7,9 +7,11 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Outfit:wght@400;500;600;700&family=Courier+Prime&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..500&family=Outfit:wght@400;500;600;700&family=Courier+Prime&display=swap"
 		/>
 		<script>
+			// Marks JS as running so scroll reveals may hide content until it enters view.
+			document.documentElement.classList.add('js');
 			// Light screens option, applied before paint so dark screens never flash.
 			try {
 				if (localStorage.getItem('dci-screens') === 'light') document.documentElement.dataset.screens = 'light';

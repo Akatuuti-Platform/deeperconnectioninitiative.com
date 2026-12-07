@@ -43,9 +43,9 @@
 	const anchors = dciConfig.partners.anchors;
 </script>
 
-<Screen tone="teal" photo="/photos/partner-training-room.jpg" photoAlt="A DCI training session with a large group" eager label="Organisations">
+<Screen tone="teal" photo="/photos/partner-training-room.jpg" photoAlt="A DCI training session with a large group" shade="strong" eager label="Organisations">
 	<h1 class="v-h1 max-w-4xl">We build mental health infrastructure.</h1>
-	<p class="mt-6 max-w-2xl text-xl text-[var(--s-muted)]">
+	<p class="v-lede mt-8">
 		For HR teams, insurers, banks, NGOs, schools and government: consultancy, custom dashboards, Champion training and
 		anchor partnerships.
 	</p>
@@ -58,8 +58,8 @@
 	<ul class="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
 		{#each services as s, i}
 			<li class="border-t border-[var(--s-line)] pt-5">
-				<p class="text-sm text-[var(--s-muted)]">0{i + 1}</p>
-				<h3 class="mt-2 font-serif text-2xl font-semibold">{s.name}</h3>
+				<p class="v-label">0{i + 1}</p>
+				<h3 class="mt-2 font-serif text-3xl font-[420] tracking-[-0.02em]">{s.name}</h3>
 				<p class="mt-2">{s.gets}</p>
 				<p class="mt-3 text-sm text-[var(--s-muted)]">Proof: {s.proof}</p>
 			</li>
@@ -74,14 +74,14 @@
 	<div class="grid gap-12 lg:grid-cols-2">
 		<div>
 			<h2 class="v-h2">Spot. Steady. Connect. Refer.</h2>
-			<p class="mt-6 text-lg text-[var(--s-muted)]">
+			<p class="v-lede mt-6">
 				The <Term k="early-warning-system" />. After a 90-day baseline of a person's own entries, rapid mood changes are
 				flagged. A de-escalation checklist comes straight away. With consent, their Champion is alerted, and the Champion
 				refers to a verified professional. It does not diagnose.
 			</p>
 		</div>
-		<div class="rounded-[2rem] border border-[var(--s-line)] p-6 sm:p-8">
-			<h3 class="font-serif text-2xl font-semibold">Your custom dashboard</h3>
+		<div class="border border-[var(--s-line)] p-6 sm:p-8">
+			<h3 class="font-serif text-3xl font-[420] tracking-[-0.02em]">Your custom dashboard</h3>
 			<p class="mt-3">Anonymised participation, flags and referrals, as counts.</p>
 			<p class="mt-5 text-sm font-semibold">You never see</p>
 			<ul class="mt-2 space-y-1.5 text-[var(--s-muted)]">
@@ -97,7 +97,7 @@
 	<div class="grid gap-12 lg:grid-cols-2">
 		<div>
 			<h2 class="v-h2">Anchor partnerships.</h2>
-			<p class="mt-6 text-lg text-[var(--s-muted)]">
+			<p class="v-lede mt-6">
 				An anchor brings three things together: <Term k="connection-house" /> as the home for clinics and training, your
 				people trained as Champions, and a dashboard on the Early Warning System. #WellnessWednesday roles are licensed one
 				partner at a time, so no anchor overlaps another.
@@ -110,13 +110,13 @@
 		<ul class="grid grid-cols-2 gap-4 self-start" aria-label="Anchor partners">
 			{#if anchors.length > 0}
 				{#each anchors as a}
-					<li class="flex aspect-[3/2] items-center justify-center rounded-2xl border border-[var(--s-line)] p-4">
+					<li class="flex aspect-[3/2] items-center justify-center border border-[var(--s-line)] p-4">
 						<img src={a.logo} alt={a.name} class="max-h-full max-w-full object-contain" />
 					</li>
 				{/each}
 			{:else}
 				{#each Array(4) as _}
-					<li class="flex aspect-[3/2] items-center justify-center rounded-2xl border border-dashed border-[var(--s-line)] text-sm text-[var(--s-muted)]">
+					<li class="flex aspect-[3/2] items-center justify-center border border-dashed border-[var(--s-line)] text-sm text-[var(--s-muted)]">
 						Anchor partner
 					</li>
 				{/each}
@@ -132,7 +132,7 @@
 	<div class="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
 		<div>
 			<h2 class="v-h2">Book a consultation.</h2>
-			<p class="mt-5 text-lg text-[var(--s-muted)]">Tell us about your people. We reply within two working days.</p>
+			<p class="v-lede mt-6">Tell us about your people. We reply within two working days.</p>
 		</div>
 		<EnquiryForm topic="Organisation" submitLabel="Book a consultation" phone organisation messageLabel="What would you like to build?" />
 	</div>

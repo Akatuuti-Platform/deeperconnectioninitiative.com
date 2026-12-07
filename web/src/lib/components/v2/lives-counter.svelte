@@ -7,8 +7,8 @@
 </script>
 
 {#if value !== null}
-	<p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-		<span class="font-serif text-4xl font-semibold tracking-tight sm:text-5xl"
+	<p class="mb-16 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+		<span class="font-serif text-4xl font-[420] tracking-[-0.02em] tracking-tight sm:text-5xl"
 			>{value.toLocaleString('en-US')}</span
 		>
 		<span class="text-sm">

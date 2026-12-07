@@ -1,6 +1,6 @@
 <script lang="ts">
-	// "· 1 Mile" label for any button that creates impact.
+	// The Connection Miles an action earns, set off from the button text by a hairline.
 	let { miles }: { miles: string } = $props();
 </script>
 
-<span class="font-normal opacity-75">· {miles}</span>
+<span class="v-miles">{miles}</span>

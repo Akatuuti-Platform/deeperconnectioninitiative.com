@@ -14,12 +14,12 @@
 	<div class="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
 		<div>
 			<h1 class="v-h1">The quality of your relationships determines the quality of your life.</h1>
-			<p class="mt-8 max-w-xl text-xl text-[var(--s-muted)]">
+			<p class="v-lede mt-8">
 				Stress has an origin story. When people can see where theirs began, they stop believing they are broken.
 			</p>
 		</div>
 		<figure>
-			<img src="/photos/ann-banya.jpg" alt="Ann Banya" class="aspect-[4/5] w-full rounded-[2rem] object-cover object-top" />
+			<img src="/photos/ann-banya.jpg" alt="Ann Banya" class="aspect-[4/5] w-full object-cover object-top" />
 			<figcaption class="mt-3 text-sm text-[var(--s-muted)]">
 				Ann Banya, DCI's mental health specialist, with more than 40 years in early child development.
 			</figcaption>
@@ -51,7 +51,7 @@
 	<div class="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
 		<div>
 			<h2 class="v-h2">Connection Miles.</h2>
-			<p class="mt-5 text-lg text-[var(--s-muted)]">
+			<p class="v-lede mt-6">
 				1 <Term k="connection-miles">Connection Mile</Term> = 1 life meaningfully impacted, verified by check-ins. Every
 				action on this site shows the lives it reaches.
 			</p>
@@ -82,14 +82,14 @@
 	<div class="grid gap-12 lg:grid-cols-2">
 		<div>
 			<h2 class="v-h2">The Mental Health Endowment Fund.</h2>
-			<p class="mt-5 text-lg text-[var(--s-muted)]">
+			<p class="v-lede mt-6">
 				10% of every toolkit sale funds community outreach, toolkits and Champion scholarships.
 			</p>
 			<a href="/give" class="v-btn v-btn-primary mt-8 px-6">Give</a>
 		</div>
 		{#if leaderboard.length > 0}
 			<div>
-				<h3 class="font-serif text-2xl font-semibold">Leaderboard</h3>
+				<h3 class="font-serif text-3xl font-[420] tracking-[-0.02em]">Leaderboard</h3>
 				<ol class="mt-4 divide-y divide-[var(--s-line)] border-y border-[var(--s-line)]">
 					{#each leaderboard as entry, i}
 						<li class="flex items-center justify-between gap-4 py-3">

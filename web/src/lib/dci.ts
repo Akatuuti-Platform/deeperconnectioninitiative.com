@@ -134,6 +134,8 @@ export type Door = {
 	who: string;
 	href: string;
 	links: { label: string; href: string }[];
+	/** Shown beside the Menu when this door is hovered or focused. */
+	photo: string;
 	locked?: boolean;
 };
 
@@ -143,6 +145,7 @@ export const DOORS: Door[] = [
 		label: 'Me',
 		who: 'For you and your family',
 		href: '/toolkit',
+		photo: '/photos/events/event-1.jpg',
 		links: [
 			{ label: 'Toolkit', href: '/toolkit' },
 			{ label: 'Performance Blueprint', href: '/performance' },
@@ -154,6 +157,7 @@ export const DOORS: Door[] = [
 		label: 'My organisation',
 		who: 'HR, insurers, banks, NGOs, schools',
 		href: '/organisations',
+		photo: '/photos/partner-training-room.jpg',
 		links: [
 			{ label: 'Consultancy', href: '/organisations#services' },
 			{ label: 'Early Warning System', href: '/organisations#ews' },
@@ -165,6 +169,7 @@ export const DOORS: Door[] = [
 		label: 'My community',
 		who: 'Volunteers, advocates, venues, professionals',
 		href: '/champions',
+		photo: '/photos/champion-training-hero.jpg',
 		links: [
 			{ label: 'Champions', href: '/champions' },
 			{ label: '#WellnessWednesday', href: '/wellness-wednesday' }
@@ -175,6 +180,7 @@ export const DOORS: Door[] = [
 		label: 'Members',
 		who: 'By invitation',
 		href: '/connection-house',
+		photo: '/photos/section7-venue.jpg',
 		links: [{ label: 'Connection House', href: '/connection-house' }],
 		locked: true
 	}

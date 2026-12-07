@@ -8,7 +8,7 @@
 </script>
 
 <Screen tone="night" photo="/photos/section7-venue.jpg" photoAlt="" photoPosition="center 30%" eager label="Connection House">
-	<p class="text-sm text-[var(--s-muted)]">Members</p>
+	<p class="v-label">Members</p>
 	<h1 class="v-h1 mt-4">Fifty. By invitation.</h1>
 	<ul class="mt-10 space-y-2 font-serif text-2xl sm:text-3xl">
 		<li>A home in Kampala.</li>
@@ -25,7 +25,7 @@
 	<div class="grid gap-14 lg:grid-cols-[1fr_1.2fr]">
 		<div>
 			<h2 class="v-h2">Request an introduction.</h2>
-			<p class="mt-5 text-lg text-[var(--s-muted)]">Every request is answered personally.</p>
+			<p class="v-lede mt-6">Every request is answered personally.</p>
 			<ol class="mt-10 grid grid-cols-5 gap-x-3 gap-y-2 text-xs text-[var(--s-muted)] sm:text-sm" aria-label="Founding memberships, numbered 1 to 50">
 				{#each numbers as n}<li>{n}</li>{/each}
 			</ol>
