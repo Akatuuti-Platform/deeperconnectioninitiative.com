@@ -26,6 +26,17 @@
 	--dci-mist: #eef1e5;
 	--dci-oat: #ece7da;
 
+	/* Rebuild v2 palette (brief section 11): warm, never black. */
+	--v-teal: #28656a;
+	--v-deep: #1d4c50;
+	--v-night: #12302f;
+	--v-maroon: #72251f;
+	--v-coral: #c94f3d;
+	--v-gold: #c9962e;
+	--v-paper: #f7ebd5;
+	--v-ink: #1c1d1a;
+	--font-type: 'Courier Prime', ui-monospace, monospace;
+
 	--radius: 0.625rem;
 	--background: oklch(0.92 0.02 85);
 	--foreground: oklch(0.15 0 0);
@@ -178,6 +189,16 @@
 	--color-dci-blush: var(--dci-blush);
 	--color-dci-mist: var(--dci-mist);
 	--color-dci-oat: var(--dci-oat);
+
+	--color-v-teal: var(--v-teal);
+	--color-v-deep: var(--v-deep);
+	--color-v-night: var(--v-night);
+	--color-v-maroon: var(--v-maroon);
+	--color-v-coral: var(--v-coral);
+	--color-v-gold: var(--v-gold);
+	--color-v-paper: var(--v-paper);
+	--color-v-ink: var(--v-ink);
+	--font-type: var(--font-type);
 
 	/* Shadow scale — replaces ~20 near-identical arbitrary values.
 	   Neutral lifts (lift/panel) + teal-tinted family (teal/soft). */
@@ -380,5 +401,113 @@ a {
 	.dci-soft-hover:hover {
 		transform: none;
 		transition-duration: 0.01ms;
+	}
+}
+
+/* ------------------------------------------------------------------
+   Rebuild v2: full-height screens. Tones set background and text, and the
+   "light screens" option (data-screens="light" on <html>) turns every dark
+   screen into warm paper for low-light comfort.
+   ------------------------------------------------------------------ */
+.v-screen {
+	--s-bg: var(--v-paper);
+	--s-fg: var(--v-ink);
+	--s-muted: color-mix(in srgb, var(--v-ink) 72%, transparent);
+	--s-line: color-mix(in srgb, var(--v-ink) 16%, transparent);
+	--s-accent: var(--v-maroon);
+	background-color: var(--s-bg);
+	color: var(--s-fg);
+}
+.v-screen[data-tone='teal'] {
+	--s-bg: var(--v-teal);
+}
+.v-screen[data-tone='deep'] {
+	--s-bg: var(--v-deep);
+}
+.v-screen[data-tone='night'] {
+	--s-bg: var(--v-night);
+}
+.v-screen[data-tone='maroon'] {
+	--s-bg: var(--v-maroon);
+}
+.v-screen:is([data-tone='teal'], [data-tone='deep'], [data-tone='night'], [data-tone='maroon']) {
+	--s-fg: var(--v-paper);
+	--s-muted: color-mix(in srgb, var(--v-paper) 80%, transparent);
+	--s-line: color-mix(in srgb, var(--v-paper) 22%, transparent);
+	--s-accent: var(--v-gold);
+}
+:root[data-screens='light'] .v-screen:not([data-tone='paper']) {
+	--s-bg: var(--v-paper);
+	--s-fg: var(--v-ink);
+	--s-muted: color-mix(in srgb, var(--v-ink) 72%, transparent);
+	--s-line: color-mix(in srgb, var(--v-ink) 16%, transparent);
+	--s-accent: var(--v-maroon);
+}
+:root[data-screens='light'] .v-screen .v-photo {
+	display: none;
+}
+.v-h1 {
+	font-family: var(--font-serif), Georgia, serif;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 0.98;
+	font-size: clamp(2.6rem, 8.5vw, 6.25rem);
+	text-wrap: balance;
+}
+.v-h2 {
+	font-family: var(--font-serif), Georgia, serif;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	line-height: 1.02;
+	font-size: clamp(2.1rem, 6vw, 4.25rem);
+	text-wrap: balance;
+}
+.v-type {
+	font-family: var(--font-type);
+	letter-spacing: 0.01em;
+}
+.v-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	min-height: 3rem;
+	border-radius: 999px;
+	padding: 0.75rem 1.5rem;
+	font-weight: 600;
+	font-size: 1rem;
+	transition:
+		transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+		opacity 200ms;
+}
+.v-btn:hover {
+	transform: translateY(-1px);
+}
+.v-btn:focus-visible,
+.v-link:focus-visible {
+	outline: 3px solid var(--s-accent, var(--v-gold));
+	outline-offset: 3px;
+}
+.v-btn-primary {
+	background: var(--s-fg, var(--v-ink));
+	color: var(--s-bg, var(--v-paper));
+}
+.v-btn-ghost {
+	border: 1.5px solid var(--s-line, currentColor);
+	color: inherit;
+}
+.v-chip {
+	display: inline-flex;
+	align-items: center;
+	border-radius: 999px;
+	border: 1px solid var(--s-line);
+	padding: 0.35rem 0.9rem;
+	font-size: 0.9rem;
+}
+@media (prefers-reduced-motion: reduce) {
+	.v-btn,
+	.v-btn:hover {
+		transition: none;
+		transform: none;
 	}
 }

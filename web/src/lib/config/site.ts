@@ -19,9 +19,11 @@ export const siteConfig = {
     facebook: "",
   },
   contacts: {
-    tel: ["+256-773855144"],
+    tel: ["+256-704190574"],
     email: "info@utaliicreative.com",
-    tele: "+256773855144",
+    tele: "+256704190574",
+    /** How the number is written on the page. */
+    teleDisplay: "+256 704 190 574",
     address: "Acacia Avenue, Kampala, Uganda",
   },
   // NOTE: The live <head> metadata is rendered by the <Seo /> component from
@@ -73,3 +75,56 @@ export const seoKeywords = [
   "self-led healing",
   "need help",
 ]
+
+/**
+ * Values DCI edits by hand. Anything left empty is hidden on the site, so a
+ * figure only appears once someone has entered a verified one.
+ */
+export const dciConfig = {
+  /** "Lives meaningfully impacted", shown in every footer. Hidden while null. */
+  livesCounter: {
+    value: null as number | null,
+    /** Date the figure was last verified, e.g. "7 December 2026". */
+    updated: "",
+  },
+  /** The next Community Champion cohort. Hidden while date is empty. */
+  nextCohort: {
+    date: "",
+    seats: null as number | null,
+  },
+  /**
+   * The next clinic is worked out from the weekly schedule in lib/clinics.ts.
+   * Fill these only to override it, for example a special topic or a
+   * cancelled week. Leave empty to use the schedule.
+   */
+  nextClinic: {
+    date: "",
+    format: "",
+    topic: "",
+  },
+  /**
+   * Help contacts for the Get help panel. They stay hidden until DCI has
+   * verified both numbers; until then the panel shows the emergency fallback
+   * line and the professional list only.
+   */
+  help: {
+    verified: false,
+    emergency: { label: "Uganda emergency services", number: "" },
+    helpline: { label: "Mental Health Uganda helpline", number: "" },
+  },
+  /** Verified Professional Champions. Phase 1 shows this as a list. */
+  professionals: [] as { name: string; role: string; location: string; contact: string }[],
+  /** Endowment Fund leaderboard. Hidden while empty. Sponsors appear only with consent. */
+  leaderboard: [] as { name: string; miles: number; kind: "Sponsor" | "Venue" | "Partner" }[],
+  /** Past #WellnessWednesday sessions, newest first. Phase 1: a list of video links. */
+  contentLibrary: [] as { title: string; date: string; topic: string; url: string }[],
+  /**
+   * Anchor partners. Names and logos are published only once an agreement is
+   * signed, so these stay empty until then.
+   */
+  partners: {
+    presenting: "",
+    checkIns: "",
+    anchors: [] as { name: string; logo: string }[],
+  },
+};
