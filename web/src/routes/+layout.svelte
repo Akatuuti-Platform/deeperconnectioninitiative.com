@@ -1,8 +1,9 @@
 <script lang="ts">
 	import './layout.css';
 	import { page } from '$app/state';
-	import Navigation from '@/lib/components/layout/navigation.svelte';
-	import Footer from '@/lib/components/layout/footer.svelte';
+	import SiteHeader from '$lib/components/v2/site-header.svelte';
+	import SiteFooter from '$lib/components/v2/site-footer.svelte';
+	import HelpPanel from '$lib/components/v2/help-panel.svelte';
 	import NoiseOverlay from '@/lib/components/layout/overlays/noise-overlay.svelte';
 	import Seo from '@/lib/components/seo.svelte';
 	import DciMarkDefs from '@/lib/components/dci-mark/dci-mark-defs.svelte';
@@ -17,7 +18,7 @@
 	// Vercel Web Analytics: cookieless, so no consent banner is required.
 	injectAnalytics({ mode: dev ? 'development' : 'production' });
 
-	let { children } = $props();
+	let { children, data } = $props();
 
 	// The Blueprint Assessment is a distraction-free flow with its own minimal
 	// chrome, so the site nav + footer are hidden on that route.
@@ -48,8 +49,9 @@
 	Skip to content
 </a>
 {#if !minimalChrome}
-	<Navigation />
+	<SiteHeader clinic={data.clinic} />
 {/if}
+<HelpPanel />
 <NoiseOverlay />
 <div class="flex min-h-screen flex-col">
 	<!-- Subtle radial background accents -->
@@ -66,6 +68,6 @@
 		{@render children()}
 	</main>
 	{#if !minimalChrome}
-		<Footer />
+		<SiteFooter />
 	{/if}
 </div>

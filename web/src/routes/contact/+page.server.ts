@@ -25,13 +25,25 @@ export const actions: Actions = {
 		const email = String(data.get('email') ?? '').trim();
 		const phone = String(data.get('phone') ?? '').trim();
 		const topic = String(data.get('topic') ?? '').trim();
-		const message = String(data.get('message') ?? '').trim();
-		const values = { name, email, phone, topic, message };
+		const typed = String(data.get('message') ?? '').trim();
+		// Optional fields sent by the rebuild's forms (Book a consultation,
+		// Request an introduction). They travel inside the message so the email
+		// to DCI carries everything.
+		const organisation = String(data.get('organisation') ?? '').trim();
+		const introducedBy = String(data.get('introducedBy') ?? '').trim();
+		const message = [
+			organisation && `Organisation: ${organisation}`,
+			introducedBy && `Introduced by: ${introducedBy}`,
+			typed
+		]
+			.filter(Boolean)
+			.join('\n');
+		const values = { name, email, phone, topic, message: typed };
 
 		const errors: Record<string, string> = {};
 		if (!name) errors.name = 'Please add your name.';
 		if (!EMAIL_RE.test(email)) errors.email = 'Please add a valid email address.';
-		if (message.length < 10) errors.message = 'Please add a bit more detail (10+ characters).';
+		if (introducedBy ? typed.length < 2 : message.length < 10) errors.message = 'Please add a bit more detail (10+ characters).';
 
 		if (Object.keys(errors).length > 0) {
 			return fail(400, { errors, values });
